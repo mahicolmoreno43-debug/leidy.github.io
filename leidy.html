@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+  <iframe src="https://www.youtube.com/embed/6nZzGkK7r8A?autoplay=1&loop=1&playlist=6nZzGkK7r8A"></iframe>
+
+  <div id="mensaje">Toca una flor... 💛</div>
+
+  <!-- Carta -->
+  <div id="carta">
+    <div id="cartaContenido">
+      <h3>💛 Para ti, Leidy 💛</h3>
+      <p>
+        Desde el 30/08/2022 mi vida cambió completamente...<br><br>
+        Cada día contigo ha sido especial, cada momento es un recuerdo que guardo con todo mi corazón.
+        No sé qué nos depare el futuro, pero sí sé que quiero seguir viviéndolo contigo.
+        <br><br>
+        Gracias por tu amor, tu sonrisa y por hacer mi mundo mejor.
+        <br><br>
+        💛 Siempre tú 💛
+      </p>
+      <button id="cerrar" onclick="cerrarCarta()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const fechaInicio = new Date(2022, 7, 30);
+
+    function actualizarContador() {
+      const ahora = new Date();
+      const diferencia = ahora - fechaInicio;
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+      const segundos = Math.floor((diferencia / 1000) % 60);
+
+      document.getElementById("contador").textContent =
+        `💛 Llevamos ${dias} días, ${horas} horas, ${minutos} minutos y ${segundos} segundos juntos 💛`;
+
+      const especial = document.getElementById("especial");
+      if (dias === 100) especial.textContent = "💯 100 días juntos 💛";
+      else if (dias === 365) especial.textContent = "🎉 1 año juntos 💛";
+      else if (dias === 500) especial.textContent = "🌟 500 días contigo 💛";
+      else if (dias === 1000) especial.textContent = "🔥 1000 días juntos 💛";
+    }
+
+    setInterval(actualizarContador, 1000);
+    actualizarContador();
+
+    function mostrarCarta() {
+      const carta = document.getElementById("carta");
+      carta.style.opacity = "1";
+      carta.style.pointerEvents = "auto";
+    }
+
+    function cerrarCarta() {
+      const carta = document.getElementById("carta");
+      carta.style.opacity = "0";
+      carta.style.pointerEvents = "none";
+    }
+
+    const significados = [
+      "Eres alguien muy especial para mí 💛",
+      "Traes luz a mis días 🌼",
+      "Me haces sonreír sin razón 😊",
+      "Contigo todo se siente más bonito ✨",
+      "Gracias por existir en mi vida 💛",
+      "Eres como estas flores: única y hermosa 🌼"
+    ];
+
+    function crearFlor() {
+      const flor = document.createElement("img");
+      flor.src = "https://cdn-icons-png.flaticon.com/512/616/616554.png";
+      flor.className = "flor";
+
+      flor.style.left = Math.random() * window.innerWidth + "px";
+      flor.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+      flor.onclick = () => {
+        const mensaje = document.getElementById("mensaje");
+        const random = Math.floor(Math.random() * significados.length);
+        mensaje.textContent = significados[random];
+      };
+
+      document.body.appendChild(flor);
+      setTimeout(() => flor.remove(), 10000);
+    }
+
+    setInterval(crearFlor, 500);
+  </script>
+
+</body>
+</html>
